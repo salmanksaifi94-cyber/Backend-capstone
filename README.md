@@ -39,3 +39,5 @@ Set these production values in the hosting dashboards:
 - Netlify `VITE_API_URL`: the Render service URL followed by `/api` (for example, `https://your-api.onrender.com/api`).
 
 Render generates the JWT secrets from the Blueprint. After setting the Netlify variable, trigger a new Netlify deploy so the frontend is built with the production API URL. Configure MongoDB network access for Render before testing; avoid exposing the database broadly. Password reset email requires SMTP settings.
+
+The Render Blueprint uses the free web service plan, which may spin down after inactivity and take longer to respond to the first request.
