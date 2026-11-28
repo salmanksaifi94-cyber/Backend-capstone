@@ -27,3 +27,15 @@ The first registered user can use customer or provider workflows. Create an admi
 ## API
 
 All API routes are under `/api`. Health check: `GET /api/health`.
+
+## Deploy
+
+The repository includes Netlify and Render configuration. Deploy the frontend first from the repository root on Netlify; `netlify.toml` sets its base directory, build command, publish directory, and SPA fallback. Then deploy the `render.yaml` Blueprint on Render.
+
+Set these production values in the hosting dashboards:
+
+- Render `MONGODB_URI`: your production MongoDB connection string.
+- Render `CLIENT_ORIGIN`: the deployed Netlify site origin (for example, `https://your-site.netlify.app`).
+- Netlify `VITE_API_URL`: the Render service URL followed by `/api` (for example, `https://your-api.onrender.com/api`).
+
+Render generates the JWT secrets from the Blueprint. After setting the Netlify variable, trigger a new Netlify deploy so the frontend is built with the production API URL. Configure MongoDB network access for Render before testing; avoid exposing the database broadly. Password reset email requires SMTP settings.
